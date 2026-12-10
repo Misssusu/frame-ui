@@ -28,7 +28,7 @@
         <coze.sdk.version>0.4.2</coze.sdk.version>
         <ilink.version>2.3.3</ilink.version>
         <docling.version>0.5.3</docling.version>
-        <volcengine.version>2.0.34</volcengine.version>
+        <volcengine.version>2.0.39</volcengine.version>
         <docker-java.version>3.7.1</docker-java.version>
         <echarts.version>6.1.0</echarts.version>
         <okhttp.version>5.5.1</okhttp.version>
