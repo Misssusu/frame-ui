@@ -1,0 +1,16 @@
+com.shiwensoft.frame.admin.api.feign.RemoteDataScopeService
+com.shiwensoft.frame.admin.api.feign.RemoteClientDetailsService
+com.shiwensoft.frame.admin.api.feign.RemoteLogService
+com.shiwensoft.frame.admin.api.feign.RemoteParamService
+com.shiwensoft.frame.admin.api.feign.RemoteFileService
+com.shiwensoft.frame.admin.api.feign.RemoteTenantService
+com.shiwensoft.frame.admin.api.feign.RemoteTokenService
+com.shiwensoft.frame.admin.api.feign.RemoteUserService
+com.shiwensoft.frame.admin.api.feign.RemoteRoleService
+com.shiwensoft.frame.admin.api.feign.RemoteDeptService
+com.shiwensoft.frame.admin.api.feign.RemoteDictService
+com.shiwensoft.frame.admin.api.feign.RemoteAuditLogService
+com.shiwensoft.frame.admin.api.feign.RemoteMenuService
+com.shiwensoft.frame.admin.api.feign.RemoteRouteConfService
+com.shiwensoft.frame.admin.api.feign.RemoteMessageService
+com.shiwensoft.frame.admin.api.feign.RemoteApiKeyService

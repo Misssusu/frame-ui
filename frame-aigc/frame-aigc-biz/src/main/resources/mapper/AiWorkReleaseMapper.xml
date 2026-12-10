@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shiwensoft.frame.aigc.mapper.AiWorkReleaseMapper">
+    <resultMap id="installerCandidate" type="com.shiwensoft.frame.aigc.entity.AiWorkReleaseEntity">
+        <id column="id" property="id"/>
+        <result column="version" property="version"/>
+        <result column="update_info" property="updateInfo"/>
+    </resultMap>
+
+    <select id="selectInstallerCandidates" resultMap="installerCandidate">
+        SELECT id, version
+        FROM ai_work_release
+        WHERE platform = #{platform}
+          AND status = #{status}
+          AND package_type = #{packageType}
+          AND
+          <foreach collection="filePatterns" item="pattern" open="(" separator=" OR " close=")">
+              update_info LIKE #{pattern}
+          </foreach>
+    </select>
+
+    <select id="selectInstallerManifests" resultMap="installerCandidate">
+        SELECT id, version, update_info
+        FROM ai_work_release
+        WHERE status = #{status}
+          AND package_type = #{packageType}
+          AND id IN
+          <foreach collection="ids" item="id" open="(" separator="," close=")">
+              #{id}
+          </foreach>
+    </select>
+</mapper>

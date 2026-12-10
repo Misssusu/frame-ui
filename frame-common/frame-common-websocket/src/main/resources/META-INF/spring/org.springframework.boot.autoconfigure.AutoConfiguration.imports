@@ -1,0 +1,3 @@
+com.shiwensoft.frame.common.websocket.config.WebSocketAutoConfiguration
+com.shiwensoft.frame.common.websocket.config.RedisMessageDistributorConfiguration
+com.shiwensoft.frame.common.websocket.config.LocalMessageDistributorConfiguration

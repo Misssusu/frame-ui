@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shiwensoft.frame.aigc.mapper.AiTenderReferenceChunkMapper">
+
+	<select id="selectReadyByProject"
+			resultType="com.shiwensoft.frame.aigc.entity.AiTenderReferenceChunkEntity">
+		SELECT chunk.*
+		FROM ai_tender_reference_chunk chunk
+		INNER JOIN ai_tender_reference reference_data
+			ON reference_data.id = chunk.reference_id
+			AND reference_data.project_id = chunk.project_id
+			AND reference_data.tenant_id = chunk.tenant_id
+			AND reference_data.status = 'READY'
+			AND reference_data.del_flag = '0'
+		WHERE chunk.project_id = #{projectId}
+			AND chunk.tenant_id = #{tenantId}
+			AND chunk.del_flag = '0'
+		ORDER BY chunk.reference_id ASC, chunk.chunk_index ASC
+	</select>
+
+	<update id="logicalDeleteByReference">
+		UPDATE ai_tender_reference_chunk
+		SET del_flag = '1', update_time = NOW()
+		WHERE reference_id = #{referenceId}
+			AND tenant_id = #{tenantId}
+			AND del_flag = '0'
+	</update>
+
+	<update id="logicalDeleteByProject">
+		UPDATE ai_tender_reference_chunk
+		SET del_flag = '1', update_time = NOW()
+		WHERE project_id = #{projectId}
+			AND tenant_id = #{tenantId}
+			AND del_flag = '0'
+	</update>
+
+</mapper>

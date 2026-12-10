@@ -1,0 +1,19 @@
+pig:
+  ai:
+    agent:
+      aio:
+        docker-endpoint: ${PIGX_AGENT_DOCKER_ENDPOINT:http://127.0.0.1:2375}
+    show-log: true
+    ilink:
+      enabled: false
+
+# liteflow配置
+liteflow:
+  rule-source: rules/*-rule.xml
+  print-banner: false
+  print-execution-log: true
+  enable: true
+  # switch 分支编译为 WHEN 并行执行，自定义 WHEN 线程池透传认证/租户上下文
+  global-thread-pool-executor-class: com.shiwensoft.frame.aigc.config.AiFlowWhenExecutorBuilder
+  # 分支超时时间调整为 150 秒
+  when-max-wait-time: 150000

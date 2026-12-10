@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <artifactId>frame-common</artifactId>
+        <groupId>com.shiwensoft</groupId>
+        <version>6.4.3</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.shiwensoft</groupId>
+    <artifactId>frame-common-datasource</artifactId>
+
+    <packaging>jar</packaging>
+
+    <description>frame 动态切换数据源</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.shiwensoft</groupId>
+            <artifactId>frame-common-core</artifactId>
+        </dependency>
+        <!--数据源密码加解密，运行时由启动模块提供-->
+        <dependency>
+            <groupId>com.shiwensoft</groupId>
+            <artifactId>frame-common-jasypt</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <!--mybatis-->
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>dynamic-datasource-spring-boot4-starter</artifactId>
+        </dependency>
+        <!-- druid 连接池 -->
+        <dependency>
+            <groupId>com.alibaba</groupId>
+            <artifactId>druid-spring-boot-4-starter</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <!--拦截器依赖-->
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-webmvc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-jdbc</artifactId>
+        </dependency>
+    </dependencies>
+</project>

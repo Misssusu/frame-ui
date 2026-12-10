@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.shiwensoft</groupId>
+        <artifactId>frame-common</artifactId>
+        <version>6.4.3</version>
+    </parent>
+
+    <artifactId>frame-common-aitools</artifactId>
+    <packaging>pom</packaging>
+    <description>AI 能力公共聚合模块</description>
+
+    <modules>
+        <module>frame-common-neo4j</module>
+        <module>frame-common-milvus</module>
+        <module>frame-common-searxng</module>
+        <module>frame-common-mcp</module>
+        <module>frame-common-typesafe</module>
+        <module>frame-common-zvec</module>
+    </modules>
+</project>

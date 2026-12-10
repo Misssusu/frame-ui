@@ -1,0 +1,9 @@
+com.shiwensoft.frame.common.data.cache.RedisTemplateConfiguration
+com.shiwensoft.frame.common.data.cache.RedisMessageConfiguration
+com.shiwensoft.frame.common.data.cache.RedisCacheManagerConfiguration
+com.shiwensoft.frame.common.data.cache.RedisCacheAutoConfiguration
+com.shiwensoft.frame.common.data.tenant.FrameTenantConfigProperties
+com.shiwensoft.frame.common.data.tenant.TenantContextHolderFilter
+com.shiwensoft.frame.common.data.tenant.FrameTenantConfiguration
+com.shiwensoft.frame.common.data.mybatis.MybatisPlusConfiguration
+com.shiwensoft.frame.common.data.resolver.TenantKeyStrResolver

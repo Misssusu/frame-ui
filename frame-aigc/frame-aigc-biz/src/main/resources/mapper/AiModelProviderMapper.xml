@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.shiwensoft.frame.aigc.mapper.AiModelProviderMapper">
+
+  <resultMap id="aiModelProviderMap" type="com.shiwensoft.frame.aigc.entity.AiModelProviderEntity">
+    <id property="id" column="id"/>
+    <result property="provider" column="provider"/>
+    <result property="name" column="name"/>
+    <result property="logoKey" column="logo_key"/>
+    <result property="apiKey" column="api_key"/>
+    <result property="baseUrl" column="base_url"/>
+    <result property="providerSort" column="provider_sort"/>
+    <result property="providerCapabilities" column="provider_capabilities"/>
+    <result property="extData" column="ext_data"/>
+    <result property="createBy" column="create_by"/>
+    <result property="createTime" column="create_time"/>
+    <result property="updateBy" column="update_by"/>
+    <result property="updateTime" column="update_time"/>
+    <result property="delFlag" column="del_flag"/>
+  </resultMap>
+
+</mapper>

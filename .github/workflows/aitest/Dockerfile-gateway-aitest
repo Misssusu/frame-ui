@@ -1,0 +1,30 @@
+FROM registry.cn-hangzhou.aliyuncs.com/dockerhub_mirror/java:21-anolis
+
+WORKDIR /frame-boot
+
+# 从公网源直接安装中文字体，避免 yum 刷新全量仓库元数据
+RUN curl -fsSL --retry 3 --connect-timeout 10 --max-time 120 \
+        -o /tmp/wqy-microhei-fonts.rpm \
+        https://mirrors.aliyun.com/alinux/3/os/x86_64/Packages/wqy-microhei-fonts-0.2.0-0.22.beta.1.al8.noarch.rpm \
+    && echo '4b85ae66c0d4fcc1a509c1f8d495e06e3acd1a7e59c7cde54a0631c59e30ab85  /tmp/wqy-microhei-fonts.rpm' | sha256sum -c - \
+    && rpm -Uvh /tmp/wqy-microhei-fonts.rpm \
+    && rm -f /tmp/wqy-microhei-fonts.rpm
+
+# JAR 文件路径（相对于 GitHub Actions 生成的最小构建上下文）
+ARG JAR_FILE=frame-boot.jar
+
+# 复制 JAR 文件
+COPY ${JAR_FILE} app.jar
+
+# 复制静态资源文件到 /data/local
+COPY file/* /data/local/
+
+# 设置目录权限
+RUN chmod -R 755 /data/local
+
+EXPOSE 9999
+
+ENV TZ=Asia/Shanghai \
+    JAVA_OPTS="-XX:TieredStopAtLevel=1 -Djava.security.egd=file:/dev/urandom -Djava.awt.headless=true"
+
+CMD exec java $JAVA_OPTS -jar app.jar

@@ -1,0 +1,6 @@
+# swagger 配置
+swagger:
+  enabled: true
+  title: frame Swagger API
+  token-url: /auth/oauth2/token
+  scope: server

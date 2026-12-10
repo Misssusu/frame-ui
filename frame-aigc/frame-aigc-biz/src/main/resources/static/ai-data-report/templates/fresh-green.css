@@ -1,0 +1,44 @@
+:root {
+	--viewer: #e8efea;
+	--paper: #fcfdf9;
+	--ink: #15362b;
+	--muted: #5f786e;
+	--panel: #ffffff;
+	--panel-soft: #f0f5f1;
+	--line: #ceddd4;
+	--accent: #07835d;
+	--accent-soft: #e9f5ef;
+	--positive: #07835d;
+	--negative: #c2413b;
+	--page-shadow: 0 18px 44px rgb(36 68 54 / 16%);
+	--radius: 8px;
+}
+
+.report {
+	border-top: 3px solid var(--accent);
+}
+
+.report-header {
+	border-bottom-color: #9fc7b3;
+}
+
+.kpi-grid {
+	background: #f6f9f6;
+}
+
+.chart-card,
+.table-card,
+.conclusion {
+	border-color: #bed6c8;
+}
+
+.data-table th,
+.table-card th {
+	background: #e9f2ec;
+	color: #174d3a;
+}
+
+.analysis-note,
+blockquote {
+	background: #ecf6f0;
+}

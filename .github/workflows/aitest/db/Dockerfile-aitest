@@ -1,0 +1,14 @@
+FROM registry.cn-hangzhou.aliyuncs.com/dockerhub_mirror/mysql-server:8.0.32
+
+MAINTAINER frame(wangiegie@gmail.com)
+
+ENV TZ=Asia/Shanghai
+ENV LANG C.UTF-8
+
+RUN ln -sf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
+
+COPY ./0framex_boot.sql /docker-entrypoint-initdb.d/
+COPY ./init-data.sql /docker-entrypoint-initdb.d/
+
+# 与单体编排一致，兼容 Quartz 使用的大写表名。
+CMD ["mysqld", "--lower_case_table_names=1"]

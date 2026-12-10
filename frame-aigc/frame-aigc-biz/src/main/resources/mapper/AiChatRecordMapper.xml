@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.shiwensoft.frame.aigc.mapper.AiChatRecordMapper">
+
+    <!-- Dashboard统计查询 -->
+
+    <!-- 查询核心指标概览统计数据 -->
+    <select id="selectOverviewStats" resultType="java.util.HashMap">
+        SELECT
+        COUNT(DISTINCT r.record_id) AS totalChats,
+        COALESCE(SUM(b.tokens), 0) AS totalTokens,
+        COUNT(DISTINCT r.username) AS activeUsers,
+        COALESCE(AVG(r.use_time), 0) AS avgResponseTime
+        FROM ai_chat_record r
+        LEFT JOIN ai_bill b ON r.record_id = b.message_key
+        WHERE r.del_flag = '0'
+        AND r.tenant_id = #{params.tenantId}
+        AND DATE(r.create_time) BETWEEN #{params.startDate} AND #{params.endDate}
+    </select>
+
+    <!-- 查询上一周期核心指标统计数据（用于计算增长率） -->
+    <select id="selectPreviousOverviewStats" resultType="java.util.HashMap">
+        SELECT
+        COUNT(DISTINCT r.record_id) AS totalChats,
+        COALESCE(SUM(b.tokens), 0) AS totalTokens,
+        COUNT(DISTINCT r.username) AS activeUsers
+        FROM ai_chat_record r
+        LEFT JOIN ai_bill b ON r.record_id = b.message_key
+        WHERE r.del_flag = '0'
+        AND r.tenant_id = #{params.tenantId}
+        AND DATE(r.create_time) BETWEEN #{params.prevStartDate} AND #{params.prevEndDate}
+    </select>
+
+    <!-- 查询Token使用趋势数据 -->
+    <select id="selectTokenTrend" resultType="java.util.HashMap">
+        SELECT
+        DATE(b.create_time) AS date,
+        COALESCE(SUM(b.prompt_tokens), 0) AS promptTokens,
+        COALESCE(SUM(b.completion_tokens), 0) AS completionTokens,
+        COALESCE(SUM(b.tokens), 0) AS totalTokens
+        FROM ai_bill b
+        WHERE b.del_flag = '0'
+        AND b.tenant_id = #{params.tenantId}
+        AND DATE(b.create_time) BETWEEN #{params.startDate} AND #{params.endDate}
+        GROUP BY DATE(b.create_time)
+        ORDER BY DATE(b.create_time)
+    </select>
+
+    <!-- 查询用户活跃度排行榜 -->
+    <select id="selectUserRanking" resultType="com.shiwensoft.frame.aigc.dto.UserRankingVO$UserRankingItem">
+        SELECT
+        r.username,
+        COUNT(DISTINCT r.record_id) AS chatCount,
+        COALESCE(SUM(b.tokens), 0) AS totalTokens,
+        ROW_NUMBER() OVER (ORDER BY
+        <choose>
+            <when test="params.orderBy == 'tokens'">
+                SUM(b.tokens) DESC
+            </when>
+            <otherwise>
+                COUNT(DISTINCT r.record_id) DESC
+            </otherwise>
+        </choose>
+        ) AS `rank`
+        FROM ai_chat_record r
+        LEFT JOIN ai_bill b ON r.record_id = b.message_key
+        WHERE r.del_flag = '0' and r.tenant_id = #{params.tenantId}
+        AND DATE(r.create_time) BETWEEN #{params.startDate} AND #{params.endDate}
+        GROUP BY r.username
+        ORDER BY
+        <choose>
+            <when test="params.orderBy == 'tokens'">
+                totalTokens DESC
+            </when>
+            <otherwise>
+                chatCount DESC
+            </otherwise>
+        </choose>
+        LIMIT #{params.limit}
+    </select>
+
+    <!-- 查询模型使用分布统计 -->
+    <select id="selectModelDistribution"
+            resultType="com.shiwensoft.frame.aigc.dto.ModelDistributionVO$ModelDistributionItem">
+        SELECT
+        r.model_name AS model,
+        COUNT(DISTINCT r.record_id) AS count,
+        COALESCE(SUM(b.tokens), 0) AS tokens,
+        ROUND(COUNT(DISTINCT r.record_id) * 100.0 / (SELECT COUNT(DISTINCT record_id) FROM ai_chat_record WHERE del_flag
+        = '0' AND tenant_id = #{params.tenantId} AND DATE(create_time) BETWEEN #{params.startDate} AND #{params.endDate}), 1) AS percentage
+        FROM ai_chat_record r
+        LEFT JOIN ai_bill b ON r.record_id = b.message_key
+        WHERE r.del_flag = '0'
+        AND r.tenant_id = #{params.tenantId}
+        AND r.model_name IS NOT NULL
+        AND DATE(r.create_time) BETWEEN #{params.startDate} AND #{params.endDate}
+        GROUP BY r.model_name
+        ORDER BY count DESC
+    </select>
+
+    <!-- 查询LLM调用状态分布统计 -->
+    <select id="selectLLMStatus" resultType="com.shiwensoft.frame.aigc.dto.LLMStatusVO$LLMStatusItem">
+        SELECT
+        r.llm_flag AS status,
+        CASE r.llm_flag
+        WHEN '0' THEN '未使用'
+        WHEN '2' THEN '敏感词'
+        WHEN '3' THEN '用量受限'
+        WHEN '9' THEN '失败'
+        ELSE '已使用'
+        END AS statusName,
+        COUNT(DISTINCT r.record_id) AS count,
+        ROUND(COUNT(DISTINCT r.record_id) * 100.0 / (SELECT COUNT(DISTINCT record_id) FROM ai_chat_record WHERE del_flag
+        = '0' AND tenant_id = #{params.tenantId} AND DATE(create_time) BETWEEN #{params.startDate} AND #{params.endDate}), 1) AS percentage
+        FROM ai_chat_record r
+        WHERE r.del_flag = '0'
+        AND r.tenant_id = #{params.tenantId}
+        AND DATE(r.create_time) BETWEEN #{params.startDate} AND #{params.endDate}
+        GROUP BY r.llm_flag
+        ORDER BY count DESC
+    </select>
+
+    <!-- 查询知识库使用统计（包含匹配率） -->
+    <select id="selectDatasetUsage" resultType="com.shiwensoft.frame.aigc.dto.DatasetUsageVO$DatasetUsageItem">
+        SELECT
+        r.dataset_id AS datasetId,
+        d.name AS datasetName,
+        COUNT(DISTINCT r.record_id) AS usageCount,
+        ROUND(
+            SUM(CASE WHEN r.llm_flag = '1' THEN 1 ELSE 0 END) * 100.0 /
+            NULLIF(
+                SUM(CASE WHEN r.llm_flag = '1' THEN 1 ELSE 0 END) +
+                SUM(CASE WHEN r.llm_flag = '4' THEN 1 ELSE 0 END),
+            0),
+        1) AS avgSuitability
+        FROM ai_chat_record r
+        LEFT JOIN ai_dataset d ON r.dataset_id = d.id
+        WHERE r.del_flag = '0'
+        AND r.tenant_id = #{params.tenantId}
+        AND d.id > 100000
+        AND r.dataset_id IS NOT NULL
+        AND DATE(r.create_time) BETWEEN #{params.startDate} AND #{params.endDate}
+        GROUP BY r.dataset_id, d.name
+        ORDER BY usageCount DESC
+        LIMIT 10
+    </select>
+
+    <!-- 查询时段活跃度热力图数据（按小时和星期分组） -->
+    <select id="selectHeatmapData" resultType="com.shiwensoft.frame.aigc.dto.HeatmapVO$HeatmapItem">
+        SELECT
+        DAYOFWEEK(r.create_time) AS dayOfWeek,
+        HOUR(r.create_time) AS hour,
+        COUNT(DISTINCT r.record_id) AS count
+        FROM ai_chat_record r
+        WHERE r.del_flag = '0'
+        AND r.tenant_id = #{params.tenantId}
+        AND DATE(r.create_time) BETWEEN #{params.startDate} AND #{params.endDate}
+        GROUP BY DAYOFWEEK(r.create_time), HOUR(r.create_time)
+        ORDER BY dayOfWeek, hour
+    </select>
+
+    <!-- 查询响应时间分布数据（按模型分组） -->
+    <select id="selectResponseTimeStats" resultType="java.util.HashMap">
+        SELECT
+        model_name AS model,
+        use_time
+        FROM ai_chat_record
+        WHERE del_flag = '0'
+        AND tenant_id = #{params.tenantId}
+        AND model_name IS NOT NULL
+        AND use_time IS NOT NULL
+        AND use_time > 0
+        AND DATE(create_time) BETWEEN #{params.startDate} AND #{params.endDate}
+        ORDER BY model_name, use_time
+    </select>
+
+    <!-- 查询Token配额类型分布趋势 -->
+    <select id="selectTokenTypeDistribution" resultType="com.shiwensoft.frame.aigc.dto.TokenTypeVO$TokenTypeItem">
+        SELECT
+        DATE(b.create_time) AS date,
+        COALESCE(SUM(CASE WHEN b.token_type = '0' THEN b.tokens ELSE 0 END), 0) AS systemTokens,
+        COALESCE(SUM(CASE WHEN b.token_type = '1' THEN b.tokens ELSE 0 END), 0) AS userTokens
+        FROM ai_bill b
+        WHERE b.del_flag = '0'
+        AND b.tenant_id = #{params.tenantId}
+        AND DATE(b.create_time) BETWEEN #{params.startDate} AND #{params.endDate}
+        GROUP BY DATE(b.create_time)
+        ORDER BY DATE(b.create_time)
+    </select>
+
+    <!-- 查询网络搜索使用统计 -->
+    <select id="selectWebSearchUsage" resultType="java.util.HashMap">
+        SELECT
+        SUM(CASE WHEN r.websearch_flag = '1' THEN 1 ELSE 0 END) AS withSearch,
+        COUNT(DISTINCT r.record_id) AS total
+        FROM ai_chat_record r
+        WHERE r.del_flag = '0'
+        AND r.tenant_id = #{params.tenantId}
+        AND DATE(r.create_time) BETWEEN #{params.startDate} AND #{params.endDate}
+    </select>
+
+</mapper>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<flow>
+    <chain name="chat">
+        // 白名单用户跳过全部聊天风控
+        IF(isNoLimit, noLimit,
+            THEN(
+                // 非白名单用户先检查敏感词，触发直接退出流程
+                sensitive,
+                // 内部调用按用户名+总量控制，外部调用按IP+总量控制
+                IF(isInner, WHEN(user,tokens), WHEN(ip,tokens))
+            )
+        );
+    </chain>
+</flow>
