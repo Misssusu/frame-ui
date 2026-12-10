@@ -1,0 +1,48 @@
+import request from '/@/utils/request';
+
+export function fetchList(query?: Object) {
+	return request({
+		url: '/app/appArticle/page',
+		method: 'get',
+		params: query,
+	});
+}
+
+export function addObj(obj?: Object) {
+	return request({
+		url: '/app/appArticle',
+		method: 'post',
+		data: obj,
+	});
+}
+
+export function getObj(id?: string) {
+	return request({
+		url: `/app/appArticle/details/${id}/1`,
+		method: 'get',
+	});
+}
+
+export function delObjs(ids?: Object) {
+	return request({
+		url: '/app/appArticle',
+		method: 'delete',
+		data: ids,
+	});
+}
+
+export function putObj(obj?: Object) {
+	return request({
+		url: '/app/appArticle',
+		method: 'put',
+		data: obj,
+	});
+}
+
+export function sortObjs(ids: (string | number)[]) {
+	return request({
+		url: '/app/appArticle/sort',
+		method: 'put',
+		data: ids,
+	});
+}

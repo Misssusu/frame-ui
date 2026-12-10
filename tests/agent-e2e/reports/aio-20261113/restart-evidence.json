@@ -1,0 +1,11 @@
+{
+  "backendPid": 45576,
+  "backendPort": 9999,
+  "backendWorkspace": "/Users/frame/orca/workspaces/dev1227/A2A/frame/frame-boot/target",
+  "jarSha256": "bb602c6bf5df7267786dda750f9d39ea8b20d4f3e1582e6eec2ea5c89542378f",
+  "aioClassMatchesCurrentCompiledCode": true,
+  "openSandboxClassPresent": false,
+  "imageBuild": "failed-no-space-left-on-device",
+  "image": "frame-dsh-a2a:aio-1.11.0",
+  "realSandboxTests": "not-yet-run"
+}

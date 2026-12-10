@@ -1,0 +1,10 @@
+node_modules/
+.env.local
+.e2e/
+.e2e-*/
+*-REPORT.md
+review-fixes-*.md
+base-ui-*.json
+!pnpm-lock.yaml
+
+!KNOWLEDGE-I18N-REPORT.md

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "d88bc35ec4506f8b07af85fad2b6bc382e186405fc32b3358a6c32472a50d7f8",
+    "names": [
+      "/frame-a2a-c7bd56f5592b498593b34cc9ca7b4b3f-runtime"
+    ],
+    "state": "running",
+    "serviceEnv": [
+      "DISABLE_CODE_SERVER=true",
+      "DISABLE_JUPYTER=true",
+      "JUPYTER_POOL_SIZE=0",
+      "DISABLE_VNC=true",
+      "VNC_SERVER_PORT=-1",
+      "BROWSER_EXTRA_ARGS=--headless=new --no-sandbox",
+      "DISABLE_NODEJS_REPL=false",
+      "DISABLE_BROWSER=false",
+      "DISABLE_MCP_BROWSER=false"
+    ],
+    "noNewPrivileges": [
+      "no-new-privileges:true"
+    ],
+    "mounts": [
+      {
+        "name": "frame-a2a-data-b4afadb117a5b8dc2b35363e45ff032e93f70d8ed84df293788a2c162ebb815e",
+        "destination": "/workspace/d1bcc2dd87e28a0d5c470b47bfad83408f896c559330ac62f157d5a1ef813d49"
+      }
+    ]
+  }
+]

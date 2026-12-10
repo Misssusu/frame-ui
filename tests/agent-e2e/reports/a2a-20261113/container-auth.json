@@ -1,0 +1,50 @@
+[
+  {
+    "container": "/frame-a2a-b9303def10c84b89b969119f201641a3",
+    "mode": "missing",
+    "http": 401,
+    "passed": true
+  },
+  {
+    "container": "/frame-a2a-b9303def10c84b89b969119f201641a3",
+    "mode": "other-container",
+    "http": 401,
+    "passed": true
+  },
+  {
+    "container": "/frame-a2a-b9303def10c84b89b969119f201641a3",
+    "user": "1000:1000",
+    "readonlyRootfs": true,
+    "capDrop": [
+      "ALL"
+    ],
+    "securityOpt": [
+      "no-new-privileges"
+    ],
+    "network": "frame-a2a-b9303def10c84b89b969119f201641a3"
+  },
+  {
+    "container": "/frame-a2a-11eef33d27164821a56657df581293e3",
+    "mode": "missing",
+    "http": 401,
+    "passed": true
+  },
+  {
+    "container": "/frame-a2a-11eef33d27164821a56657df581293e3",
+    "mode": "other-container",
+    "http": 401,
+    "passed": true
+  },
+  {
+    "container": "/frame-a2a-11eef33d27164821a56657df581293e3",
+    "user": "1000:1000",
+    "readonlyRootfs": true,
+    "capDrop": [
+      "ALL"
+    ],
+    "securityOpt": [
+      "no-new-privileges"
+    ],
+    "network": "frame-a2a-11eef33d27164821a56657df581293e3"
+  }
+]

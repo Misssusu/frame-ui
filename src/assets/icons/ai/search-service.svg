@@ -1,0 +1,6 @@
+<svg fill="none" height="1em" style="flex: none; line-height: 1" viewBox="0 0 48 48" width="1em" xmlns="http://www.w3.org/2000/svg">
+	<title>Search Service</title>
+	<circle cx="21" cy="21" r="12" stroke="currentColor" stroke-width="5"></circle>
+	<path d="m30 30 10 10" stroke="currentColor" stroke-linecap="round" stroke-width="5"></path>
+	<path d="M14 16c1.7-2 4-3 7-3" stroke="currentColor" stroke-linecap="round" stroke-width="3"></path>
+</svg>

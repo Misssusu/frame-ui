@@ -1,0 +1,12 @@
+[
+  {
+    "port": 8888,
+    "pid": 40768,
+    "cwd": "/Users/frame/orca/workspaces/dev1227/A2A/frame-ui-vue"
+  },
+  {
+    "port": 9999,
+    "pid": 40134,
+    "cwd": "/Users/frame/orca/workspaces/dev1227/A2A/frame/frame-boot/target"
+  }
+]

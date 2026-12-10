@@ -1,0 +1,10 @@
+<svg fill="none" height="1em" style="flex: none; line-height: 1" viewBox="0 0 48 48" width="1em" xmlns="http://www.w3.org/2000/svg">
+	<title>Parse Service</title>
+	<path d="M14 6h-4a4 4 0 0 0-4 4v4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path>
+	<path d="M34 6h4a4 4 0 0 1 4 4v4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path>
+	<path d="M42 34v4a4 4 0 0 1-4 4h-4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path>
+	<path d="M14 42h-4a4 4 0 0 1-4-4v-4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path>
+	<path d="M14 17h14" stroke="currentColor" stroke-linecap="round" stroke-width="4"></path>
+	<path d="M14 24h20" stroke="currentColor" stroke-linecap="round" stroke-width="4"></path>
+	<path d="M14 31h12" stroke="currentColor" stroke-linecap="round" stroke-width="4"></path>
+</svg>

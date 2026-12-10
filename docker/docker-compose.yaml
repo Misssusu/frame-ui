@@ -1,0 +1,20 @@
+name: frame-ui
+
+services:
+  frame-ui:
+    build:
+      context: .
+    restart: always
+    container_name: frame-ui
+    image: frame-ui
+    networks:
+      - spring_cloud_default
+    external_links:
+      - frame-gateway
+    ports:
+      - 80:80
+
+# 加入到后端网络， 默认为 frame_default  | docker network ls   查看
+networks:
+  spring_cloud_default:
+    external: true

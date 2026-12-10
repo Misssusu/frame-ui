@@ -1,0 +1,22 @@
+export default {
+	orgSelecotr: {
+		selectOrg: 'Select organization',
+		fieldError: '{field}: organization fields store IDs and names as JSON and require a varchar or text column',
+		org: 'Org',
+		user: 'User',
+		dept: 'Dept',
+		role: 'Role',
+		post: 'Post',
+		select: 'Select',
+		search: 'Search',
+		rootNode: 'Root',
+		subLevel: 'Sub-level',
+		noData: 'No data',
+		unnamed: 'Unnamed',
+		unnamedRole: 'Unnamed Role',
+		unnamedPost: 'Unnamed Post',
+		selected: 'Selected',
+		clearAll: 'Clear',
+		noSelection: 'No selection',
+	},
+};

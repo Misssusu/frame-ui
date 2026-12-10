@@ -1,0 +1,314 @@
+[
+	{
+		"file": "src/i18n/pages/form/en.ts",
+		"key": "common.refreshSuccessText",
+		"value": "Refreshed successfully",
+		"locale": "en"
+	},
+	{
+		"file": "src/i18n/pages/form/en.ts",
+		"key": "common.getDataFailed",
+		"value": "Failed to retrieve data",
+		"locale": "en"
+	},
+	{
+		"file": "src/i18n/pages/form/en.ts",
+		"key": "common.loadFailedText",
+		"value": "Failed to load. Click to retry.",
+		"locale": "en"
+	},
+	{
+		"file": "src/i18n/pages/form/en.ts",
+		"key": "common.noDataText",
+		"value": "No data available",
+		"locale": "en"
+	},
+	{
+		"file": "src/i18n/pages/form/en.ts",
+		"key": "common.yes",
+		"value": "Yes",
+		"locale": "en"
+	},
+	{
+		"file": "src/i18n/pages/form/en.ts",
+		"key": "common.no",
+		"value": "No",
+		"locale": "en"
+	},
+	{
+		"file": "src/i18n/pages/form/zh-cn.ts",
+		"key": "common.refreshSuccessText",
+		"value": "刷新成功",
+		"locale": "zh-cn"
+	},
+	{
+		"file": "src/i18n/pages/form/zh-cn.ts",
+		"key": "common.getDataFailed",
+		"value": "获取数据失败",
+		"locale": "zh-cn"
+	},
+	{
+		"file": "src/i18n/pages/form/zh-cn.ts",
+		"key": "common.loadFailedText",
+		"value": "加载失败，点击可重试",
+		"locale": "zh-cn"
+	},
+	{
+		"file": "src/i18n/pages/form/zh-cn.ts",
+		"key": "common.noDataText",
+		"value": "暂无数据",
+		"locale": "zh-cn"
+	},
+	{
+		"file": "src/i18n/pages/form/zh-cn.ts",
+		"key": "common.yes",
+		"value": "是",
+		"locale": "zh-cn"
+	},
+	{
+		"file": "src/i18n/pages/form/zh-cn.ts",
+		"key": "common.no",
+		"value": "否",
+		"locale": "zh-cn"
+	},
+	{
+		"file": "src/views/admin/system/dept/i18n/en.ts",
+		"key": "sysdept.importDingTalkTip",
+		"value": "Import department data from DingTalk",
+		"locale": "en"
+	},
+	{
+		"file": "src/views/admin/system/dept/i18n/en.ts",
+		"key": "sysdept.importWeChatBtn",
+		"value": "Import WeCom departments",
+		"locale": "en"
+	},
+	{
+		"file": "src/views/admin/system/dept/i18n/en.ts",
+		"key": "sysdept.importWeChatTip",
+		"value": "Import department data from WeCom",
+		"locale": "en"
+	},
+	{
+		"file": "src/views/admin/system/menu/i18n/zh-cn.ts",
+		"key": "sysmenu.currentHomePage",
+		"value": "当前首页",
+		"locale": "zh-cn"
+	},
+	{
+		"file": "src/views/admin/system/menu/i18n/zh-cn.ts",
+		"key": "sysmenu.setHomePage",
+		"value": "设为首页",
+		"locale": "zh-cn"
+	},
+	{
+		"file": "src/views/admin/system/menu/i18n/zh-cn.ts",
+		"key": "sysmenu.setHomePageConfirm",
+		"value": "确定将此菜单设为首页吗？",
+		"locale": "zh-cn"
+	},
+	{
+		"file": "src/views/admin/system/menu/i18n/zh-cn.ts",
+		"key": "sysmenu.setHomePageFailed",
+		"value": "设置首页失败",
+		"locale": "zh-cn"
+	},
+	{
+		"file": "src/views/admin/system/user/i18n/en.ts",
+		"key": "sysuser.importDingTalkBtn",
+		"value": "Import DingTalk users",
+		"locale": "en"
+	},
+	{
+		"file": "src/views/admin/system/user/i18n/en.ts",
+		"key": "sysuser.importDingTalkTip",
+		"value": "Import user data from DingTalk",
+		"locale": "en"
+	},
+	{
+		"file": "src/views/admin/system/user/i18n/en.ts",
+		"key": "sysuser.importWeChatBtn",
+		"value": "Import WeCom users",
+		"locale": "en"
+	},
+	{
+		"file": "src/views/admin/system/user/i18n/en.ts",
+		"key": "sysuser.importWeChatTip",
+		"value": "Import user data from WeCom",
+		"locale": "en"
+	},
+	{
+		"file": "src/views/biz/mp/wx-account-fans/i18n/en.ts",
+		"key": "fans.inputremarkTip",
+		"value": "Enter remarks",
+		"locale": "en"
+	},
+	{
+		"file": "src/views/biz/mp/wx-account-fans/i18n/en.ts",
+		"key": "fans.inputTagTip",
+		"value": "Select a group",
+		"locale": "en"
+	},
+	{
+		"file": "src/views/gen/table/i18n/en.ts",
+		"key": "gen.inputPackageNameTip",
+		"value": "Enter the package name",
+		"locale": "en"
+	},
+	{
+		"file": "src/views/gen/table/i18n/en.ts",
+		"key": "gen.inputModuleNameTip",
+		"value": "Enter the module name",
+		"locale": "en"
+	},
+	{
+		"file": "src/views/tools/data/i18n/en.ts",
+		"key": "clarity.totalSessions",
+		"value": "Total sessions",
+		"locale": "en"
+	},
+	{
+		"file": "src/views/tools/data/i18n/en.ts",
+		"key": "clarity.distinctUsers",
+		"value": "Unique visitors",
+		"locale": "en"
+	},
+	{
+		"file": "src/views/tools/data/i18n/en.ts",
+		"key": "clarity.pagesPerSession",
+		"value": "Pages per session",
+		"locale": "en"
+	},
+	{
+		"file": "src/views/tools/data/i18n/en.ts",
+		"key": "clarity.scrollDepth",
+		"value": "Average scroll depth",
+		"locale": "en"
+	},
+	{
+		"file": "src/views/tools/data/i18n/en.ts",
+		"key": "clarity.deadClickRate",
+		"value": "Dead click rate",
+		"locale": "en"
+	},
+	{
+		"file": "src/views/tools/data/i18n/en.ts",
+		"key": "clarity.rageClickRate",
+		"value": "Rage click rate",
+		"locale": "en"
+	},
+	{
+		"file": "src/views/tools/data/i18n/en.ts",
+		"key": "clarity.deviceDistribution",
+		"value": "Device distribution",
+		"locale": "en"
+	},
+	{
+		"file": "src/views/tools/data/i18n/en.ts",
+		"key": "clarity.browserDistribution",
+		"value": "Browser distribution",
+		"locale": "en"
+	},
+	{
+		"file": "src/views/tools/data/i18n/en.ts",
+		"key": "clarity.referrerUrl",
+		"value": "Top 5 referring pages",
+		"locale": "en"
+	},
+	{
+		"file": "src/views/tools/data/i18n/en.ts",
+		"key": "clarity.pageTitle",
+		"value": "Top 5 page titles",
+		"locale": "en"
+	},
+	{
+		"file": "src/views/tools/data/i18n/en.ts",
+		"key": "clarity.popularPages",
+		"value": "Top 5 popular pages",
+		"locale": "en"
+	},
+	{
+		"file": "src/views/tools/data/i18n/zh-cn.ts",
+		"key": "clarity.totalSessions",
+		"value": "总会话数",
+		"locale": "zh-cn"
+	},
+	{
+		"file": "src/views/tools/data/i18n/zh-cn.ts",
+		"key": "clarity.distinctUsers",
+		"value": "独立访客数",
+		"locale": "zh-cn"
+	},
+	{
+		"file": "src/views/tools/data/i18n/zh-cn.ts",
+		"key": "clarity.pagesPerSession",
+		"value": "每会话页面数",
+		"locale": "zh-cn"
+	},
+	{
+		"file": "src/views/tools/data/i18n/zh-cn.ts",
+		"key": "clarity.scrollDepth",
+		"value": "平均滚动深度",
+		"locale": "zh-cn"
+	},
+	{
+		"file": "src/views/tools/data/i18n/zh-cn.ts",
+		"key": "clarity.deadClickRate",
+		"value": "无响应点击率",
+		"locale": "zh-cn"
+	},
+	{
+		"file": "src/views/tools/data/i18n/zh-cn.ts",
+		"key": "clarity.rageClickRate",
+		"value": "连续快速点击率",
+		"locale": "zh-cn"
+	},
+	{
+		"file": "src/views/tools/data/i18n/zh-cn.ts",
+		"key": "clarity.deviceDistribution",
+		"value": "设备分布",
+		"locale": "zh-cn"
+	},
+	{
+		"file": "src/views/tools/data/i18n/zh-cn.ts",
+		"key": "clarity.browserDistribution",
+		"value": "浏览器分布",
+		"locale": "zh-cn"
+	},
+	{
+		"file": "src/views/tools/data/i18n/zh-cn.ts",
+		"key": "clarity.referrerUrl",
+		"value": "来源页面前 5 名",
+		"locale": "zh-cn"
+	},
+	{
+		"file": "src/views/tools/data/i18n/zh-cn.ts",
+		"key": "clarity.pageTitle",
+		"value": "页面标题前 5 名",
+		"locale": "zh-cn"
+	},
+	{
+		"file": "src/views/tools/data/i18n/zh-cn.ts",
+		"key": "clarity.popularPages",
+		"value": "热门页面前 5 名",
+		"locale": "zh-cn"
+	},
+	{
+		"file": "src/views/tools/job-manage/i18n/en.ts",
+		"key": "job.inputBeanNameTip",
+		"value": "Enter the bean name",
+		"locale": "en"
+	},
+	{
+		"file": "src/views/tools/route/i18n/en.ts",
+		"key": "route.routeConfig",
+		"value": "Route configuration",
+		"locale": "en"
+	},
+	{
+		"file": "src/views/tools/route/i18n/zh-cn.ts",
+		"key": "route.routeConfig",
+		"value": "路由配置",
+		"locale": "zh-cn"
+	}
+]

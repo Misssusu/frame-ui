@@ -1,6 +1,0 @@
-com.shiwensoft.frame.common.core.config.JacksonConfiguration
-com.shiwensoft.frame.common.core.config.MessageSourceConfiguration
-com.shiwensoft.frame.common.core.config.WebCommonConfiguration
-com.shiwensoft.frame.common.core.config.ImmutableConfiguration
-com.shiwensoft.frame.common.core.util.SpringContextHolder
-

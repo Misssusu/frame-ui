@@ -1,0 +1,13 @@
+<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <!-- 麦克风主体 -->
+  <rect x="384" y="160" width="256" height="400" rx="128" fill="currentColor"/>
+  <!-- 麦克风支架弧线 -->
+  <path d="M288 480c0 124 100 224 224 224s224-100 224-224" fill="none" stroke="currentColor" stroke-width="56" stroke-linecap="round"/>
+  <!-- 麦克风底座杆 -->
+  <path d="M512 704v160" stroke="currentColor" stroke-width="56" stroke-linecap="round"/>
+  <!-- 底座 -->
+  <path d="M384 864h256" stroke="currentColor" stroke-width="56" stroke-linecap="round"/>
+  <!-- AI 星芒 -->
+  <path d="M800 160l24 72 72 24-72 24-24 72-24-72-72-24 72-24z" fill="currentColor"/>
+  <path d="M880 320l16 48 48 16-48 16-16 48-16-48-48-16 48-16z" fill="currentColor" opacity="0.6"/>
+</svg>

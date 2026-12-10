@@ -1,0 +1,57 @@
+{
+  "answers": [
+    "CURRENT_A2A_ALICE",
+    "CURRENT_A2A_BOB"
+  ],
+  "sameUserBusyRejected": true,
+  "volumes": [
+    [
+      "frame-a2a-data-957d8354b2fed98d21d0dcbb059317929a5521f4265f95020064e236c8a955b8"
+    ],
+    [
+      "frame-a2a-data-286f5bc1b32fa0c48b867b09d06f6a845d35c682694a65d69e84edd3098f45d5"
+    ]
+  ],
+  "capacityRejected": true,
+  "conversationKeyChanged": true,
+  "owner": "ae33297d-1f20-4bdd-8aee-01f6fb5f35af",
+  "userContainerReused": true,
+  "containers": [
+    "frame-a2a-8b2b706519e94d628ad7430834d50457",
+    "frame-a2a-597fbcc143224d7e8f29916d7523640f"
+  ],
+  "durationMs": 12440,
+  "crossTokenRejected": true,
+  "cleanup": [
+    {
+      "kind": "containers",
+      "id": "frame-a2a-8b2b706519e94d628ad7430834d50457",
+      "status": 404
+    },
+    {
+      "kind": "containers",
+      "id": "frame-a2a-597fbcc143224d7e8f29916d7523640f",
+      "status": 404
+    },
+    {
+      "kind": "volumes",
+      "id": "frame-a2a-data-957d8354b2fed98d21d0dcbb059317929a5521f4265f95020064e236c8a955b8",
+      "status": 404
+    },
+    {
+      "kind": "volumes",
+      "id": "frame-a2a-data-286f5bc1b32fa0c48b867b09d06f6a845d35c682694a65d69e84edd3098f45d5",
+      "status": 404
+    },
+    {
+      "kind": "networks",
+      "id": "frame-a2a-8b2b706519e94d628ad7430834d50457",
+      "status": 404
+    },
+    {
+      "kind": "networks",
+      "id": "frame-a2a-597fbcc143224d7e8f29916d7523640f",
+      "status": 404
+    }
+  ]
+}

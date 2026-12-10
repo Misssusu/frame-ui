@@ -1,0 +1,172 @@
+[
+  {
+    "output": "aio-cold-baseline-20261117",
+    "status": "blocked",
+    "exitCode": 3,
+    "durationSeconds": 0.78,
+    "summary": {
+      "discovered": 2,
+      "selected": 1,
+      "executed": 1,
+      "passed": 0,
+      "failed": 1,
+      "interrupted": 0,
+      "flaky": 0,
+      "skipped": 0
+    },
+    "usage": {
+      "discoveredResults": 2,
+      "maxAgentContextBytes": 0,
+      "maxLedgerBytes": 0,
+      "maxObservationBytes": 0,
+      "artifactBytes": 6489,
+      "downloads": 0,
+      "events": 1,
+      "modelTokens": 0,
+      "maxModelCallsInStep": 0,
+      "maxActionStepsInStep": 0
+    }
+  },
+  {
+    "output": "aio-cold-baseline-retest-20261117",
+    "status": "passed",
+    "exitCode": 0,
+    "durationSeconds": 33.91,
+    "summary": {
+      "discovered": 2,
+      "selected": 1,
+      "executed": 1,
+      "passed": 1,
+      "failed": 0,
+      "interrupted": 0,
+      "flaky": 0,
+      "skipped": 0
+    },
+    "usage": {
+      "discoveredResults": 2,
+      "maxAgentContextBytes": 0,
+      "maxLedgerBytes": 0,
+      "maxObservationBytes": 0,
+      "artifactBytes": 0,
+      "downloads": 0,
+      "events": 15,
+      "modelTokens": 0,
+      "maxModelCallsInStep": 0,
+      "maxActionStepsInStep": 0
+    }
+  },
+  {
+    "output": "aio-cold-online-20261117",
+    "status": "failed",
+    "exitCode": 1,
+    "durationSeconds": 85.24,
+    "summary": {
+      "discovered": 2,
+      "selected": 1,
+      "executed": 1,
+      "passed": 0,
+      "failed": 1,
+      "interrupted": 0,
+      "flaky": 0,
+      "skipped": 0
+    },
+    "usage": {
+      "discoveredResults": 2,
+      "maxAgentContextBytes": 0,
+      "maxLedgerBytes": 1234,
+      "maxObservationBytes": 4966,
+      "artifactBytes": 142545,
+      "downloads": 0,
+      "events": 34,
+      "modelTokens": 49190,
+      "maxModelCallsInStep": 4,
+      "maxActionStepsInStep": 3,
+      "modelCachedTokens": 0
+    }
+  },
+  {
+    "output": "aio-cold-baseline-final-20261117",
+    "status": "passed",
+    "exitCode": 0,
+    "durationSeconds": 11.95,
+    "summary": {
+      "discovered": 2,
+      "selected": 1,
+      "executed": 1,
+      "passed": 1,
+      "failed": 0,
+      "interrupted": 0,
+      "flaky": 0,
+      "skipped": 0
+    },
+    "usage": {
+      "discoveredResults": 2,
+      "maxAgentContextBytes": 0,
+      "maxLedgerBytes": 0,
+      "maxObservationBytes": 0,
+      "artifactBytes": 0,
+      "downloads": 0,
+      "events": 15,
+      "modelTokens": 0,
+      "maxModelCallsInStep": 0,
+      "maxActionStepsInStep": 0
+    }
+  },
+  {
+    "output": "aio-cold-baseline-ui-20261117",
+    "status": "passed",
+    "exitCode": 0,
+    "durationSeconds": 12.41,
+    "summary": {
+      "discovered": 2,
+      "selected": 1,
+      "executed": 1,
+      "passed": 1,
+      "failed": 0,
+      "interrupted": 0,
+      "flaky": 0,
+      "skipped": 0
+    },
+    "usage": {
+      "discoveredResults": 2,
+      "maxAgentContextBytes": 0,
+      "maxLedgerBytes": 0,
+      "maxObservationBytes": 0,
+      "artifactBytes": 0,
+      "downloads": 0,
+      "events": 16,
+      "modelTokens": 0,
+      "maxModelCallsInStep": 0,
+      "maxActionStepsInStep": 0
+    }
+  },
+  {
+    "output": "aio-cold-online-retest-20261117",
+    "status": "passed",
+    "exitCode": 0,
+    "durationSeconds": 57.81,
+    "summary": {
+      "discovered": 2,
+      "selected": 1,
+      "executed": 1,
+      "passed": 1,
+      "failed": 0,
+      "interrupted": 0,
+      "flaky": 0,
+      "skipped": 0
+    },
+    "usage": {
+      "discoveredResults": 2,
+      "maxAgentContextBytes": 0,
+      "maxLedgerBytes": 1327,
+      "maxObservationBytes": 4966,
+      "artifactBytes": 0,
+      "downloads": 0,
+      "events": 35,
+      "modelTokens": 49323,
+      "maxModelCallsInStep": 4,
+      "maxActionStepsInStep": 3,
+      "modelCachedTokens": 6784
+    }
+  }
+]

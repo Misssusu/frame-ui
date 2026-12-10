@@ -1,7 +1,0 @@
-This module contains source adapted from the LangChain4j Community SearXNG integration:
-
-https://github.com/langchain4j/langchain4j-community/tree/1.18.0-beta28/web-search-engines/langchain4j-community-web-search-engine-searxng
-
-The upstream source is licensed under the Apache License, Version 2.0.
-PIGX changes include the Maven module coordinates, Java package name, project formatting,
-documentation, and local tests.

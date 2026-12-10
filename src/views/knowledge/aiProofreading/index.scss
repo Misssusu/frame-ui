@@ -1,0 +1,50 @@
+// AI Proofreading Component - Minimal deep styles
+// All layout styles replaced with Tailwind atomic classes
+
+// TinyMCE editor deep styles (cannot be replaced with Tailwind)
+:deep(.editor-shell) {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+:deep(.tox-editor-header) {
+  width: 100% !important;
+  margin-left: 0 !important;
+}
+
+:deep(.tox-tinymce) {
+  border: none !important;
+  height: 100%;
+}
+
+:deep(.tox-sidebar-wrap) {
+  width: 100% !important;
+  margin: 0 !important;
+  height: 100%;
+}
+
+:deep(.tox-edit-area),
+:deep(.tox-edit-area__iframe) {
+  min-height: 0;
+  height: 100%;
+}
+
+// Element Plus tabs customization (cannot be replaced with Tailwind)
+:deep(.el-tabs__header) {
+  margin-bottom: 0;
+}
+
+:deep(.el-tabs__nav-wrap::after) {
+  display: none;
+}
+
+:deep(.el-badge__content) {
+  font-weight: 600;
+}
+
+:deep(.footer-actions .el-button + .el-button) {
+  margin-left: 0;
+}

@@ -1,0 +1,11 @@
+<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <!-- 图片框 -->
+  <rect x="160" y="192" width="704" height="640" rx="48" fill="none" stroke="currentColor" stroke-width="56"/>
+  <!-- 山峰 -->
+  <path d="M256 672l160-192 96 96 160-224 192 320H256z" fill="currentColor" opacity="0.6"/>
+  <!-- 太阳 -->
+  <circle cx="340" cy="360" r="64" fill="currentColor" opacity="0.8"/>
+  <!-- AI 星芒 -->
+  <path d="M800 128l24 72 72 24-72 24-24 72-24-72-72-24 72-24z" fill="currentColor"/>
+  <path d="M880 288l16 48 48 16-48 16-16 48-16-48-48-16 48-16z" fill="currentColor" opacity="0.6"/>
+</svg>

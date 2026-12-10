@@ -1,0 +1,12 @@
+2026-11-17 15:54:06.752  INFO 40134 --- [oundedElastic-1] c.p.p.aigc.support.a2a.AioAgentRuntime   : AIO 冷启动 run=pigx-a2a-c7bd56f5592b498593b34cc9ca7b4b3f phase=存储卷与网络 elapsedMs=132
+2026-11-17 15:54:07.436  INFO 40134 --- [oundedElastic-1] c.p.p.aigc.support.a2a.AioAgentRuntime   : AIO 冷启动 run=pigx-a2a-c7bd56f5592b498593b34cc9ca7b4b3f phase=工作卷权限初始化 elapsedMs=684
+2026-11-17 15:54:18.448  INFO 40134 --- [oundedElastic-1] c.p.p.aigc.support.a2a.AioAgentRuntime   : AIO 冷启动 run=pigx-a2a-c7bd56f5592b498593b34cc9ca7b4b3f phase=AIO 就绪 elapsedMs=11012
+2026-11-17 15:54:19.504  INFO 40134 --- [oundedElastic-1] c.p.p.aigc.support.a2a.AioAgentRuntime   : AIO 冷启动 run=pigx-a2a-c7bd56f5592b498593b34cc9ca7b4b3f phase=模型配置 elapsedMs=1055
+2026-11-17 15:54:25.982  INFO 40134 --- [oundedElastic-1] c.p.p.aigc.support.a2a.AioAgentRuntime   : AIO 冷启动 run=pigx-a2a-c7bd56f5592b498593b34cc9ca7b4b3f phase=OpenCode 就绪 elapsedMs=6478
+2026-11-17 15:54:25.983  INFO 40134 --- [oundedElastic-1] c.p.p.aigc.support.a2a.AioAgentRuntime   : AIO 冷启动 run=pigx-a2a-c7bd56f5592b498593b34cc9ca7b4b3f phase=总耗时 elapsedMs=19363
+2026-11-17 15:55:53.418  INFO 40134 --- [oundedElastic-1] c.p.p.aigc.support.a2a.AioAgentRuntime   : AIO 冷启动 run=pigx-a2a-f092483810ad47cfa2569c7497a69224 phase=存储卷与网络 elapsedMs=118
+2026-11-17 15:55:53.995  INFO 40134 --- [oundedElastic-1] c.p.p.aigc.support.a2a.AioAgentRuntime   : AIO 冷启动 run=pigx-a2a-f092483810ad47cfa2569c7497a69224 phase=工作卷权限初始化 elapsedMs=576
+2026-11-17 15:56:03.220  INFO 40134 --- [oundedElastic-1] c.p.p.aigc.support.a2a.AioAgentRuntime   : AIO 冷启动 run=pigx-a2a-f092483810ad47cfa2569c7497a69224 phase=AIO 就绪 elapsedMs=9225
+2026-11-17 15:56:04.474  INFO 40134 --- [oundedElastic-1] c.p.p.aigc.support.a2a.AioAgentRuntime   : AIO 冷启动 run=pigx-a2a-f092483810ad47cfa2569c7497a69224 phase=模型配置 elapsedMs=1253
+2026-11-17 15:56:10.569  INFO 40134 --- [oundedElastic-1] c.p.p.aigc.support.a2a.AioAgentRuntime   : AIO 冷启动 run=pigx-a2a-f092483810ad47cfa2569c7497a69224 phase=OpenCode 就绪 elapsedMs=6094
+2026-11-17 15:56:10.573  INFO 40134 --- [oundedElastic-1] c.p.p.aigc.support.a2a.AioAgentRuntime   : AIO 冷启动 run=pigx-a2a-f092483810ad47cfa2569c7497a69224 phase=总耗时 elapsedMs=17272

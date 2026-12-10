@@ -1,3 +1,0 @@
-com.shiwensoft.frame.common.sse.config.SseEmitterAutoConfiguration
-com.shiwensoft.frame.common.sse.config.RedisMessageDistributorConfiguration
-com.shiwensoft.frame.common.sse.config.LocalMessageDistributorConfiguration

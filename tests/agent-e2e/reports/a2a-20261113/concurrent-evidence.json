@@ -1,0 +1,108 @@
+{
+  "version": "existing-1400-jar",
+  "results": [
+    {
+      "username": "a2ae2e1113a",
+      "conversationId": "a2a-e2e-1794559390834-0",
+      "key": "2121161941791969281",
+      "started": 1794559390874,
+      "ended": 1794559417953,
+      "http": 200,
+      "marker": "A2A_USER_1_1794559390834",
+      "containsMarker": true,
+      "assembledMessage": "A2A_USER_1_1794559390834",
+      "terminal": [
+        {
+          "agentId": "dsh-a2a",
+          "name": "DSH A2A",
+          "version": null,
+          "phase": null,
+          "percent": null,
+          "status": "1",
+          "endTime": "1794559417943",
+          "durationMs": "27025",
+          "error": null
+        }
+      ]
+    },
+    {
+      "username": "a2ae2e1113b",
+      "conversationId": "a2a-e2e-1794559390834-1",
+      "key": "2121161941787774978",
+      "started": 1794559390873,
+      "ended": 1794559407698,
+      "http": 200,
+      "marker": "A2A_USER_2_1794559390834",
+      "containsMarker": true,
+      "assembledMessage": "A2A_USER_2_1794559390834",
+      "terminal": [
+        {
+          "agentId": "dsh-a2a",
+          "name": "DSH A2A",
+          "version": null,
+          "phase": null,
+          "percent": null,
+          "status": "1",
+          "endTime": "1794559407692",
+          "durationMs": "16774",
+          "error": null
+        }
+      ]
+    }
+  ],
+  "maxSimultaneousBusinessContainers": 2,
+  "resources": [
+    {
+      "id": "e13e37afc2a8733b4d7562be83578bc1b2cfd9bcfb6113dfa33fd36883552d61",
+      "names": [
+        "/frame-a2a-b9303def10c84b89b969119f201641a3"
+      ],
+      "state": "running",
+      "status": "Up 25 seconds",
+      "labels": {
+        "frame.a2a": "true"
+      },
+      "mounts": [
+        {
+          "name": "frame-a2a-data-0172dfbc5f7d21213c2f4d39feea89032bfa735c9abb64f70331f6148fc67b0c",
+          "destination": "/private/var/folders/ws/r_33dy614vg7wq6z2yxbxvw00000gn/T/frame-a2a-13532789317283569440",
+          "rw": true
+        }
+      ],
+      "ports": [
+        {
+          "IP": "0.0.0.0",
+          "PrivatePort": 41242,
+          "PublicPort": 32781,
+          "Type": "tcp"
+        }
+      ]
+    },
+    {
+      "id": "a11c4fa5132dacf2a291570d825ba7fa82cf66ba3c5d3dbe946c3b3bc03c0e77",
+      "names": [
+        "/frame-a2a-11eef33d27164821a56657df581293e3"
+      ],
+      "state": "running",
+      "status": "Up 25 seconds",
+      "labels": {
+        "frame.a2a": "true"
+      },
+      "mounts": [
+        {
+          "name": "frame-a2a-data-2110595441b624b9cc19d9c4110cf2dbe5226f91b7199aae3a43b2e26188e120",
+          "destination": "/private/var/folders/ws/r_33dy614vg7wq6z2yxbxvw00000gn/T/frame-a2a-3518191213838667084",
+          "rw": true
+        }
+      ],
+      "ports": [
+        {
+          "IP": "0.0.0.0",
+          "PrivatePort": 41242,
+          "PublicPort": 32780,
+          "Type": "tcp"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "recordKey": "2122600101029810178",
+  "marker": "A2A_UI_USER_1_1794902274649",
+  "answer": "I'll run the verification commands.A2A_UI_USER_1_1794902274649",
+  "terminal": {
+    "agentId": "opencode",
+    "name": "OpenCode",
+    "version": null,
+    "phase": null,
+    "percent": null,
+    "status": "1",
+    "endTime": "1794902282659",
+    "durationMs": "7831",
+    "error": null
+  },
+  "tools": [
+    {
+      "name": "bash",
+      "params": "{}"
+    },
+    {
+      "name": "bash",
+      "params": "{}"
+    },
+    {
+      "name": "bash",
+      "params": "NODE_OK\n"
+    },
+    {
+      "name": "bash",
+      "params": "PYTHON_OK\n"
+    },
+    {
+      "name": "bash",
+      "params": "PYTHON_OK\n"
+    },
+    {
+      "name": "bash",
+      "params": "NODE_OK\n"
+    },
+    {
+      "name": "bash",
+      "params": "{}"
+    },
+    {
+      "name": "bash",
+      "params": "\u001b[32m✓\u001b[0m \u001b[1mA2A_BROWSER_OK\u001b[0m\n  \u001b[2mdata:text/html,<title>A2A_BROWSER_OK</title><h1>Browser OK</h1>\u001b[0m\n"
+    },
+    {
+      "name": "bash",
+      "params": "\u001b[32m✓\u001b[0m \u001b[1mA2A_BROWSER_OK\u001b[0m\n  \u001b[2mdata:text/html,<title>A2A_BROWSER_OK</title><h1>Browser OK</h1>\u001b[0m\n"
+    },
+    {
+      "name": "bash",
+      "params": "{}"
+    },
+    {
+      "name": "bash",
+      "params": "A2A_BROWSER_OK\n"
+    },
+    {
+      "name": "bash",
+      "params": "A2A_BROWSER_OK\n"
+    }
+  ]
+}

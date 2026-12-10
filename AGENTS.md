@@ -1,34 +1,36 @@
 # Repository Guidelines
 
 ## Project Structure & Module Organization
-
-pigx aggregates Spring Cloud services through the root `pom.xml`. Runtime services sit under dedicated folders:
-`pigx-register` (service discovery/Nacos), `pigx-gateway` (edge routing), `pigx-auth` (OAuth2), `pigx-upms` (user &
-permission), `pigx-flow` (workflow), `pigx-app-server`, `pigx-aigc`, and `pigx-visual` (monitoring plus
-schedulers). Shared libraries and DTOs live in `pigx-common`. Sample SQL and Docker build contexts reside in `db/`,
-while infra manifests live in `docker-compose.yml`. Every module uses the standard `src/main/java` and `src/test/java`
-layout.
+- `src/` is the app: `api/` HTTP clients (built on `/@/utils/request`), `components/` shared UI, `views/` feature pages, `router/` backend-controlled routes, `stores/` Pinia state, plus `utils/`, `i18n/`, `types/`, `layout/`, `theme/`, `assets/`.
+- `public/` holds static assets; build output lands in `dist/`; main config lives in `vite.config.mts` and `tailwind.config.js`.
+- Path alias `/@` maps to `src/` (for example `import Foo from '/@/components/Foo/index.vue'`). Feature directories use `FeatureName/index.vue` as the entry.
+- If you add tests, keep unit specs near code under `src/**` (e.g., `feature/MyThing.spec.ts`).
 
 ## Build, Test, and Development Commands
+- `pnpm install` install dependencies (Node >= 20.19.0).
+- `pnpm dev` start Vite dev server (default http://localhost:8888) for local work.
+- `pnpm build` production build to `dist/`; `pnpm build:docker` outputs to `docker/dist/` for containerization.
+- For changed source files, use `pnpm exec eslint <files>` and `pnpm exec prettier --check <files>` as applicable.
+- `pnpm lint:eslint` and `pnpm prettier` write across the source tree/repository; do not use them as read-only checks. Apply fixes only to the task files.
 
-Direct Maven commands are allowed only for test execution. Package, start, and restart the local single backend only
-through the workspace `startup --backend` script (see workspace `.agents/LOCAL-RUN.md`).
+## Coding Style & Naming Conventions
+- Prettier: tabs enabled, width 150, single quotes, semicolons.
+- ESLint: Vue 3 + TypeScript; `no-console` is an error. Prefer explicit types for APIs in `src/types/`; avoid stray `any`.
+- Vue: use Composition API with `<script setup>`. Components are `PascalCase.vue`; keep feature folders `FeatureName/` with an `index.vue` entry.
+- Use the `/@/` alias instead of long relative imports; keep module paths stable.
 
 ## Testing Guidelines
-
-Use `spring-boot-starter-test` (JUnit 5, AssertJ, Mockito) for unit and slice tests. Name classes `*Tests.java` and
-colocate fixtures in `src/test/resources`. Run the focused existing tests and runtime checks that cover the changed
-behavior. Add tests only within the workspace-level limits; there is no task-independent coverage target. Do not use `mvn verify` as a build shortcut unless the user explicitly requests it.
+- No test runner is bundled. Use existing file-scoped lint/format checks and relevant UI verification; do not add a runner or coverage target for ordinary changes.
+- Production builds require an explicit build, packaging, or deployment request under the workspace rules.
 
 ## Commit & Pull Request Guidelines
-
-Follow the repo’s `type(scope): summary` history, e.g. `fix(upms): clear login failure cache` or
-`feat(ai-voice): add speech transcription`. Each PR must describe the impact area, list affected modules, and reference
-internal tickets or issues. Attach curl/Postman snippets or screenshots whenever UI or OpenAPI responses change. Use the task's agreed base branch and verify the current refs before any rebase; do not infer authorization to rebase from this guide.
-Avoid committing generated artifacts, and call out schema/config updates explicitly.
+- Conventional Commits (e.g., `feat(auth): add token refresh`, `refactor(ui): streamline menu`); keep subjects imperative and <=72 chars. Mixed Chinese/English is fine.
+- PRs need scope/description, linked issues (`Fixes #123`), UI screenshots/GIFs when applicable, and validation steps.
+- Before opening a PR, report the relevant checks actually run and keep debugging output out of changed code.
 
 ## Security & Configuration Tips
+- Configure via `.env*` (`VITE_PORT`, `VITE_API_URL`, `VITE_PUBLIC_PATH`, proxies); never commit secrets.
+- Auth headers, tenant IDs, and request encryption are centralized in `/@/utils/request.ts`; do not duplicate auth logic in components or new APIs.
 
-Never commit environment secrets; rely on `docker-compose.yml` plus `.env` overrides ignored by Git. Keep `db/` seed
-data sanitized. Ordinary local integration uses the workspace `startup --backend` single-backend flow. Only discovery or
-microservice-topology changes need checks against `pigx-register` and `pigx-gateway`; verify actual processes and ports.
+## Agent-Specific Notes
+- Keep changes minimal and aligned with the structure above. Place new APIs in `src/api/`, types in `src/types/`, and integrate routes via `src/router/` while following backend-controlled routing.

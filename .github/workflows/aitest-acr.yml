@@ -1,4 +1,4 @@
-name: Publish AITest images to Alibaba Cloud ACR
+name: Publish AITest frontend image to Alibaba Cloud ACR
 
 on:
   workflow_dispatch:
@@ -7,7 +7,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: aitest-acr-frame
+  group: aitest-acr-frame-ui-vue
   cancel-in-progress: false
 
 env:
@@ -16,7 +16,7 @@ env:
 
 jobs:
   publish:
-    name: Publish frame-mysql and frame-gateway
+    name: Publish frame-ai-ui
     runs-on: ubuntu-latest
 
     steps:
@@ -37,34 +37,21 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
-      - name: Set up JDK 17
-        uses: actions/setup-java@v5
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v6
         with:
-          distribution: temurin
-          java-version: '17'
-          cache: maven
+          node-version: '24'
 
-      - name: Prepare AITest boot module
-        run: |
-          cp .github/workflows/aitest/pom-aitest.xml frame-boot/pom.xml
-          cp .github/workflows/aitest/FrameBootApplication-aitest.java frame-boot/src/main/java/com/pig4cloud/frame/FrameBootApplication.java
-          cp .github/workflows/aitest/application-dev-test.yml frame-boot/src/main/resources/application-dev.yml
+      - name: Install dependencies
+        run: npm install
 
-      - name: Build AITest backend
-        run: >-
-          mvn -B -ntp clean install -Pboot
-          -DskipTests
-          -Dmaven.javadoc.skip=true
-          -Dcheckstyle.skip=true
-          -Ddocker.skip=true
-
-      - name: Prepare Docker build contexts
-        run: |
-          mkdir -p "$RUNNER_TEMP/aitest-db" "$RUNNER_TEMP/aitest-gateway/file"
-          cp db/0framex_boot.sql "$RUNNER_TEMP/aitest-db/0framex_boot.sql"
-          cp .github/workflows/aitest/db/init-data.sql "$RUNNER_TEMP/aitest-db/init-data.sql"
-          cp frame-boot/target/frame-boot.jar "$RUNNER_TEMP/aitest-gateway/frame-boot.jar"
-          cp -R .github/workflows/aitest/file/. "$RUNNER_TEMP/aitest-gateway/file/"
+      - name: Build Docker assets
+        env:
+          VITE_IS_MICRO: 'false'
+          VITE_PREVIEW_MODEL: 'false'
+          VITE_PREVIEW_USERNAME: admin
+          VITE_PREVIEW_PASSWORD: '123456'
+        run: npm run build:docker
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
@@ -76,24 +63,13 @@ jobs:
           username: ${{ secrets.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_PASSWORD }}
 
-      - name: Build and push frame-mysql
+      - name: Build and push frame-ai-ui
         uses: docker/build-push-action@v7
         with:
-          context: ${{ runner.temp }}/aitest-db
-          file: ./.github/workflows/aitest/db/Dockerfile-aitest
+          context: ./docker
+          file: ./docker/Dockerfile
           platforms: linux/amd64
           push: true
-          tags: ${{ env.ACR_REGISTRY }}/${{ env.ACR_NAMESPACE }}/frame-mysql:latest
-          provenance: false
-          sbom: false
-
-      - name: Build and push frame-gateway
-        uses: docker/build-push-action@v7
-        with:
-          context: ${{ runner.temp }}/aitest-gateway
-          file: ./.github/workflows/aitest/Dockerfile-gateway-aitest
-          platforms: linux/amd64
-          push: true
-          tags: ${{ env.ACR_REGISTRY }}/${{ env.ACR_NAMESPACE }}/frame-gateway:latest
+          tags: ${{ env.ACR_REGISTRY }}/${{ env.ACR_NAMESPACE }}/frame-ai-ui:latest
           provenance: false
           sbom: false

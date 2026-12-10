@@ -1,0 +1,16 @@
+{
+  "recordKey": "2121164797777448961",
+  "marker": "A2A_UI_USER_1_1794560065697",
+  "answer": "A2A_UI_USER_1_1794560065697",
+  "terminal": {
+    "agentId": "dsh-a2a",
+    "name": "DSH A2A",
+    "version": null,
+    "phase": null,
+    "percent": null,
+    "status": "1",
+    "endTime": "1794560075852",
+    "durationMs": "3977",
+    "error": null
+  }
+}

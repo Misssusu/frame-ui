@@ -1,0 +1,768 @@
+/* ========================================
+   Chat Message Component Styles
+   ======================================== */
+
+/* ========================================
+   设计令牌 - Design Tokens
+   ======================================== */
+:root {
+	/* 圆角系统 */
+	--radius-sm: 6px;
+	--radius-md: 12px;
+	--radius-lg: 16px;
+	--radius-full: 50%;
+
+	/* 间距系统 */
+	--spacing-xs: 8px;
+	--spacing-sm: 12px;
+	--spacing-md: 16px;
+	--spacing-lg: 24px;
+
+	/* 阴影系统 */
+	--shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 4px rgba(0, 0, 0, 0.04);
+	--shadow-md: 0 2px 8px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.06);
+	--shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.06), 0 1px 4px rgba(0, 0, 0, 0.04);
+	--shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme='dark'] {
+	--shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2), 0 1px 4px rgba(0, 0, 0, 0.15);
+	--shadow-md: 0 2px 8px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.25);
+	--shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.3), 0 1px 4px rgba(0, 0, 0, 0.2);
+	--shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.35), 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* ========================================
+   消息容器基础样式
+   ======================================== */
+.flex.flex-col.py-3.rounded-lg.group {
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 消息布局：用户气泡与轻量回答共用顶部对齐的头像。 */
+.chat {
+	column-gap: 14px;
+	min-width: 0;
+}
+
+.chat .chat-image {
+	align-self: start;
+	grid-row: 1 / span 2;
+}
+
+.chat-image > div {
+	background: #f3f4f6;
+}
+
+.svg-avatar {
+	width: 100%;
+	height: 100%;
+}
+
+.svg-avatar :deep(svg) {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+.chat .chat-bubble {
+	min-width: 0;
+	max-width: 100%;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	color: var(--el-text-color-primary);
+	transform: none;
+}
+
+.chat .chat-bubble.ring-2 {
+	box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow);
+}
+
+.chat .chat-bubble::before {
+	display: none;
+}
+
+.message-assistant .chat-bubble {
+	width: 100%;
+}
+
+.message-user .chat-bubble {
+	max-width: 90%;
+	padding: 16px 20px;
+	border-radius: 14px;
+	background: var(--el-fill-color-light);
+}
+
+.chat .chat-header {
+	min-width: 0;
+	min-height: 40px;
+	margin-bottom: 12px;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+.chat-header > span {
+	font-weight: 600;
+	font-size: 14px;
+	color: var(--el-text-color-primary);
+}
+
+.chat-header time {
+	font-size: 12px;
+	color: var(--el-text-color-secondary);
+	white-space: nowrap;
+}
+
+.chat-header .message-actions {
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.chat-header .btn.btn-ghost.btn-xs.btn-circle {
+	width: 32px;
+	height: 32px;
+	min-height: 32px;
+	padding: 0;
+	border: 0;
+	border-radius: 6px;
+	background: transparent;
+	color: var(--el-text-color-regular);
+	box-shadow: none;
+	transition: color 0.15s, background-color 0.15s;
+}
+
+.message-actions :deep(svg) {
+	width: 18px;
+	height: 18px;
+}
+
+.chat-header .btn.btn-ghost.btn-xs.btn-circle:hover:not(:disabled) {
+	background: var(--el-fill-color);
+	color: var(--el-color-primary);
+}
+
+.chat-header .btn:focus-visible {
+	outline: 2px solid var(--el-color-primary);
+	outline-offset: 2px;
+}
+
+.chat-header .btn:disabled {
+	opacity: 0.5;
+}
+
+/* 仅覆盖当前消息中的 Markdown，保留代码块自身的滚动与缩进。 */
+.chat-bubble :deep(.cherry-previewer) {
+	padding: 0;
+}
+
+.chat-bubble :deep(.cherry-markdown) {
+	padding: 0;
+	font-size: 16px;
+	color: var(--el-text-color-primary);
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.chat-bubble :deep(.cherry-markdown p) {
+	line-height: 1.75;
+	word-break: normal;
+}
+
+@media (max-width: 768px) {
+	.chat {
+		column-gap: 10px;
+	}
+
+	.chat-image > div {
+		width: 32px;
+		height: 32px;
+	}
+
+	.chat .chat-header {
+		gap: 6px 10px;
+	}
+
+	.message-user .chat-bubble {
+		max-width: 100%;
+		padding: 12px 16px;
+	}
+
+	.chat-bubble :deep(.cherry-markdown) {
+		font-size: 15px;
+	}
+}
+
+/* ========================================
+   折叠面板优化 - Collapse Panel
+   ======================================== */
+.collapse {
+	border-radius: 10px;
+	border: 1px solid #e5e7eb;
+	background: #f9fafb;
+	transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+	overflow: hidden;
+}
+
+.collapse:hover {
+	border-color: #d1d5db;
+	box-shadow: var(--shadow-sm);
+}
+
+.collapse-title {
+	font-weight: 500;
+	padding: var(--spacing-sm) var(--spacing-md);
+	color: #374151;
+	font-size: 14px;
+	transition: all 0.2s ease;
+}
+
+.collapse-content {
+	background: #ffffff;
+	border-top: 1px solid #e5e7eb;
+	padding: var(--spacing-md);
+}
+
+/* ========================================
+   工具调用信息区域 - Tool Call Panel (融入式设计)
+   ======================================== */
+.tool-call-panel {
+	background: transparent;
+	border: 1px dashed #e5e7eb;
+	border-radius: 8px;
+	transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+	overflow: hidden;
+}
+
+.tool-call-panel:hover {
+	border-color: #d1d5db;
+	box-shadow: none;
+}
+
+/* 工具图标 */
+.tool-icon {
+	color: #9ca3af;
+	flex-shrink: 0;
+}
+
+/* 工具索引徽章 */
+.tool-index-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 18px;
+	height: 18px;
+	padding: 0 5px;
+	background: #f3f4f6;
+	color: #6b7280;
+	border: 1px solid #e5e7eb;
+	border-radius: 4px;
+	font-size: 10px;
+	font-weight: 600;
+}
+
+/* 工具名称 */
+.tool-name {
+	color: #6b7280;
+}
+
+/* 深色模式 */
+[data-theme='dark'] .tool-call-panel {
+	background: transparent;
+	border: 1px dashed #374151;
+	backdrop-filter: none;
+}
+
+[data-theme='dark'] .tool-call-panel:hover {
+	border-color: #4b5563;
+	box-shadow: none;
+}
+
+[data-theme='dark'] .tool-icon {
+	color: #6b7280;
+}
+
+[data-theme='dark'] .tool-index-badge {
+	background: rgba(55, 65, 81, 0.5);
+	color: #9ca3af;
+	border-color: #4b5563;
+}
+
+[data-theme='dark'] .tool-name {
+	color: #9ca3af;
+}
+
+/* ========================================
+   深度思考区域 - Thinking Panel (融入式设计)
+   ======================================== */
+.thinking-toggle:focus-visible {
+	outline: 2px solid var(--el-color-primary);
+	outline-offset: 4px;
+}
+
+.thinking-chevron {
+	transition: transform 0.2s ease;
+}
+
+.thinking-chevron.is-expanded {
+	transform: rotate(90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.thinking-chevron {
+		transition: none;
+	}
+}
+
+/* 保留其他collapse通用样式 */
+[data-theme='dark'] .collapse {
+	background: #1e293b;
+	border-color: #334155;
+}
+
+[data-theme='dark'] .collapse:hover {
+	border-color: #475569;
+}
+
+[data-theme='dark'] .collapse-title {
+	color: #e5e7eb;
+}
+
+[data-theme='dark'] .collapse-content {
+	background: #0f172a;
+	border-top-color: #334155;
+}
+
+/* ========================================
+   Badge 现代化 - Modern Badges
+   ======================================== */
+.badge {
+	padding: 4px 10px;
+	border-radius: var(--radius-sm);
+	font-size: 12px;
+	font-weight: 500;
+	border: 1px solid;
+	transition: all 0.2s ease;
+}
+
+.badge-ghost {
+	background: #f3f4f6;
+	color: #374151;
+	border-color: #e5e7eb;
+}
+
+.badge-warning {
+	background: #fef3c7;
+	color: #92400e;
+	border-color: #fcd34d;
+}
+
+.badge-outline {
+	background: #ffffff;
+	border-color: #e5e7eb;
+	color: #374151;
+}
+
+.badge-outline:hover {
+	border-color: #2563eb;
+	color: #2563eb;
+	background: #eff6ff;
+	transform: translateY(-1px);
+}
+
+[data-theme='dark'] .badge-ghost {
+	background: #334155;
+	color: #e5e7eb;
+	border-color: #475569;
+}
+
+[data-theme='dark'] .badge-warning {
+	background: #78350f;
+	color: #fef3c7;
+	border-color: #92400e;
+}
+
+[data-theme='dark'] .badge-outline {
+	background: #1e293b;
+	border-color: #334155;
+	color: #e5e7eb;
+}
+
+[data-theme='dark'] .badge-outline:hover {
+	border-color: #3b82f6;
+	color: #93c5fd;
+	background: #1e3a8a;
+}
+
+/* ========================================
+   图表容器优化 - Chart Container (融入式设计)
+   ======================================== */
+
+.chart-container {
+	border-radius: 8px;
+	border: 1px dashed #e5e7eb;
+	box-shadow: none;
+	overflow: hidden;
+	background: transparent;
+	transition: all 0.3s ease;
+}
+
+.chart-container:hover {
+	border-color: #d1d5db;
+	box-shadow: none;
+}
+
+/* 图表标题栏 */
+.chart-container .flex.justify-between.items-center.p-3 {
+	background: transparent;
+	border-bottom: 1px dashed #e5e7eb;
+	padding: var(--spacing-sm) var(--spacing-md);
+}
+
+.chart-container .flex.justify-between.items-center.p-3 .font-medium {
+	font-size: 14px;
+	font-weight: 500;
+	color: #6b7280;
+	letter-spacing: -0.01em;
+}
+
+/* 图表图标 */
+.chart-container .chart-icon {
+	color: #9ca3af;
+}
+
+/* 深色模式图表容器 */
+[data-theme='dark'] .chart-container {
+	background: transparent;
+	border: 1px dashed #374151;
+	box-shadow: none;
+}
+
+[data-theme='dark'] .chart-container:hover {
+	border-color: #4b5563;
+}
+
+[data-theme='dark'] .chart-container .flex.justify-between.items-center.p-3 {
+	background: transparent;
+	border-bottom: 1px dashed #374151;
+}
+
+[data-theme='dark'] .chart-container .flex.justify-between.items-center.p-3 .font-medium {
+	color: #9ca3af;
+}
+
+[data-theme='dark'] .chart-container .chart-icon {
+	color: #6b7280;
+}
+
+/* ========================================
+   参考资料区域 - References Section (低调轻量风格)
+   ======================================== */
+.chat-footer {
+	margin-top: var(--spacing-sm);
+}
+
+.references-section {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	padding: 8px 0;
+	background: transparent;
+	transition: all 0.2s ease;
+}
+
+.references-section:hover {
+	background: transparent;
+}
+
+/* 参考资料图标 - 灰色调 */
+.references-icon {
+	color: #9ca3af;
+	flex-shrink: 0;
+}
+
+/* 参考资料标题 */
+.references-title {
+	color: #6b7280;
+	font-weight: 500;
+}
+
+/* 参考资料Badge - 轻量灰色边框样式 */
+.reference-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 3px 8px;
+	background: transparent;
+	color: #6b7280;
+	border: 1px solid #e5e7eb;
+	border-radius: 5px;
+	font-size: 12px;
+	font-weight: 400;
+	transition: all 0.2s ease;
+	cursor: default;
+}
+
+.reference-badge:hover {
+	background: #f3f4f6;
+	border-color: #d1d5db;
+	color: #374151;
+}
+
+/* 相关度标签 */
+.references-label {
+	color: #9ca3af;
+	font-weight: 400;
+	font-size: 12px;
+}
+
+/* 灰色星星评分 */
+.reference-rating input {
+	background-color: #d1d5db;
+	cursor: default;
+}
+
+.reference-rating input:hover {
+	background-color: #9ca3af;
+}
+
+/* 深色模式 */
+[data-theme='dark'] .references-section {
+	background: transparent;
+}
+
+[data-theme='dark'] .references-section:hover {
+	background: transparent;
+}
+
+[data-theme='dark'] .references-icon {
+	color: #6b7280;
+}
+
+[data-theme='dark'] .references-title {
+	color: #9ca3af;
+}
+
+[data-theme='dark'] .reference-badge {
+	background: transparent;
+	color: #9ca3af;
+	border-color: #374151;
+}
+
+[data-theme='dark'] .reference-badge:hover {
+	background: rgba(55, 65, 81, 0.5);
+	border-color: #4b5563;
+	color: #d1d5db;
+}
+
+[data-theme='dark'] .references-label {
+	color: #6b7280;
+}
+
+[data-theme='dark'] .reference-rating input {
+	background-color: #4b5563;
+}
+
+[data-theme='dark'] .reference-rating input:hover {
+	background-color: #6b7280;
+}
+
+/* ========================================
+   停止生成按钮 - Stop Button (Minimal Design)
+   ======================================== */
+.btn-stop-generate-minimal {
+	/* 布局 */
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 20px;
+
+	/* 视觉样式 */
+	background: transparent;
+	border: 1.5px solid #e5e7eb;
+	border-radius: 8px;
+
+	/* 文字样式 */
+	font-size: 14px;
+	font-weight: 500;
+	color: #6b7280;
+
+	/* 过渡动画 */
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+	/* 交互 */
+	cursor: pointer;
+	user-select: none;
+}
+
+.btn-stop-generate-minimal svg {
+	flex-shrink: 0;
+	color: currentColor;
+	transition: all 0.3s ease;
+}
+
+.btn-stop-generate-minimal span {
+	line-height: 1;
+}
+
+/* Hover 状态 - 柔和红色提示 */
+.btn-stop-generate-minimal:hover {
+	background: #fef2f2;
+	border-color: #fca5a5;
+	color: #dc2626;
+	transform: translateY(-1px);
+	box-shadow: 0 2px 8px rgba(239, 68, 68, 0.12);
+}
+
+/* Active 状态 - 按压效果 */
+.btn-stop-generate-minimal:active {
+	transform: translateY(0) scale(0.98);
+	box-shadow: 0 1px 4px rgba(239, 68, 68, 0.1);
+}
+
+/* Focus 状态 - 无障碍访问 */
+.btn-stop-generate-minimal:focus {
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+/* 深色模式 */
+[data-theme='dark'] .btn-stop-generate-minimal {
+	background: transparent;
+	border-color: #334155;
+	color: #94a3b8;
+}
+
+[data-theme='dark'] .btn-stop-generate-minimal:hover {
+	background: rgba(239, 68, 68, 0.08);
+	border-color: #ef4444;
+	color: #fca5a5;
+	box-shadow: 0 2px 8px rgba(239, 68, 68, 0.2);
+}
+
+[data-theme='dark'] .btn-stop-generate-minimal:focus {
+	box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+
+/* ========================================
+   Markdown 容器样式
+   ======================================== */
+.markdown-container {
+	overflow-wrap: break-word;
+	word-break: break-word;
+}
+
+.markdown-content {
+	max-width: 100%;
+	overflow-x: auto;
+	font-size: 14px;
+	line-height: 1.7;
+	color: #374151;
+	font-feature-settings: 'liga' 1, 'calt' 1;
+}
+
+[data-theme='dark'] .markdown-content {
+	color: #d1d5db;
+}
+
+/* Markdown 滚动条样式 */
+.markdown-content::-webkit-scrollbar {
+	height: 6px;
+	width: 6px;
+}
+
+.markdown-content::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.markdown-content::-webkit-scrollbar-thumb {
+	background-color: rgba(155, 155, 155, 0.5);
+	border-radius: 3px;
+	transition: background-color 0.2s ease;
+}
+
+.markdown-content::-webkit-scrollbar-thumb:hover {
+	background-color: rgba(155, 155, 155, 0.7);
+}
+
+[data-theme='dark'] .markdown-content::-webkit-scrollbar-thumb {
+	background-color: rgba(100, 100, 100, 0.5);
+}
+
+[data-theme='dark'] .markdown-content::-webkit-scrollbar-thumb:hover {
+	background-color: rgba(100, 100, 100, 0.7);
+}
+
+/* ========================================
+   加载动画优化 - Loading Animation
+   ======================================== */
+.loading.loading-dots {
+	animation: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.loading.loading-spinner {
+	animation: spin 1s linear infinite;
+}
+
+/* ========================================
+   链接样式优化 - Link Styles
+   ======================================== */
+.link.link-primary {
+	color: #2563eb;
+	font-weight: 500;
+	transition: all 0.2s ease;
+	text-decoration: none;
+	border-bottom: 1px solid transparent;
+}
+
+.link.link-primary:hover {
+	color: #1d4ed8;
+	border-bottom-color: #1d4ed8;
+}
+
+[data-theme='dark'] .link.link-primary {
+	color: #60a5fa;
+}
+
+[data-theme='dark'] .link.link-primary:hover {
+	color: #93c5fd;
+	border-bottom-color: #93c5fd;
+}
+
+/* ========================================
+   消息进入动画 - Message Enter Animation
+   ======================================== */
+@keyframes messageSlideIn {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.flex.flex-col.py-3.rounded-lg.group {
+	animation: messageSlideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ========================================
+   响应式优化 - Responsive Design
+   ======================================== */
+@media (max-width: 768px) {
+	.chat-bubble {
+		padding: var(--spacing-sm);
+	}
+
+	.chart-container {
+		min-height: 250px !important;
+		max-height: 400px !important;
+	}
+
+	.markdown-content {
+		font-size: 13px;
+	}
+}
