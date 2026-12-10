@@ -41,12 +41,12 @@
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
         <spring.ai.version>2.1.0</spring.ai.version>
-        <spring-boot-admin.version>4.1.5</spring-boot-admin.version>
+        <spring-boot-admin.version>4.1.6</spring-boot-admin.version>
         <maven.compiler.version>3.14.1</maven.compiler.version>
         <maven-deploy-plugin.version>3.1.4</maven-deploy-plugin.version>
         <maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
         <spring.checkstyle.version>0.0.48</spring.checkstyle.version>
-        <git.commit.version>10.0.1</git.commit.version>
+        <git.commit.version>10.0.2</git.commit.version>
         <cas.sdk.version>3.6.4</cas.sdk.version>
         <flowable.version>8.0.0</flowable.version>
         <dingtalk.old.version>2.0.0</dingtalk.old.version>

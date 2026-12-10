@@ -14,7 +14,7 @@
     <description>LangChain4j Milvus 增强版支持BM25等</description>
 
     <properties>
-        <milvus.version>3.0.13</milvus.version>
+        <milvus.version>3.0.14</milvus.version>
     </properties>
 
 
